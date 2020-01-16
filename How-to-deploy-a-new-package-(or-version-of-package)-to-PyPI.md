@@ -1,6 +1,7 @@
-You will need to have a `~/.pypirc` file that looks like that somehow, using your PyPI username once you have a PyPI account: 
 
 ## Credentials
+
+You will need to have a `~/.pypirc` file that looks like that somehow, using your PyPI username once you have a PyPI account: 
 
 ```
 [distutils]
