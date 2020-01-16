@@ -1,0 +1,41 @@
+You will need to have a `~/.pypirc` file that looks like that somehow, using your PyPI username once you have a PyPI account: 
+
+## Credentials
+
+```
+[distutils]
+index-servers =
+  pypi
+  pypitest
+
+[pypi]
+repository: https://upload.pypi.org/legacy/
+username: guillaume-chevalier
+
+[pypitest]
+repository: https://test.pypi.org/legacy/
+username: guillaume-chevalier
+```
+
+## Build and Upload
+
+1. Ensure tests and status checks all pass in the [master](https://github.com/Neuraxio/Neuraxle).
+2. Increment version number [here](https://github.com/Neuraxio/Neuraxle/blob/master/neuraxle/__init__.py) so as to fit the next according [milestone](https://github.com/Neuraxio/Neuraxle/milestones). Ensure the milestone is complete.
+3. Add a git tag like `git tag 0.1.0` on the commit to be released.
+4. Remove the `iframe` and the sponsors' logo images in the README (because this will crash upon uploading to PyPI: HTML is not supported). 
+5. Upload to PyPI: 
+    - Create package file: `python3 setup.py sdist bdist_wheel`
+    - Test the upload: `twine upload -r pypitest dist/neuraxle-0.1.0.tar.gz` (note: change the version number)
+    - Upload it for real if it worked: `twine upload -r pypi dist/neuraxle-0.1.0.tar.gz`
+6. Don't forget to push the git tag: `git push --tags`. Don't commit the temporary HTML removals that were done in the README, thought.
+7. Ensure that the new version number on [PyPI](https://pypi.org/project/neuraxle/) fits the uploaded one. Enjoy!
+
+## Cleaning up
+
+You can run this to clean your local repo of the build if you want:
+
+```
+rm -rf build/
+rm -rf dist/
+rm -rf neuraxle.egg-info/
+```
