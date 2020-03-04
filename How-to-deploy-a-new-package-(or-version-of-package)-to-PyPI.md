@@ -40,3 +40,9 @@ rm -rf build/
 rm -rf dist/
 rm -rf neuraxle.egg-info/
 ```
+
+## Add to conda-forge
+
+Also maintain this file such as incrementing version number: https://github.com/Neuraxio/staged-recipes/blob/master/recipes/neuraxle/meta.yaml
+
+And open a PR to conda-forge's main repo, as explained here: https://conda-forge.org/
