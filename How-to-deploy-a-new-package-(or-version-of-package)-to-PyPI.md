@@ -29,11 +29,12 @@ username: guillaume-chevalier
     - Test the upload: `twine upload -r pypitest dist/neuraxle-0.1.0.tar.gz` (note: change the version number)
     - Upload it for real if it worked: `twine upload -r pypi dist/neuraxle-0.1.0.tar.gz`
 6. Don't forget to push the git tag: `git push --tags`. Don't commit the temporary HTML removals that were done in the README, thought.
-7. Ensure that the new version number on [PyPI](https://pypi.org/project/neuraxle/) fits the uploaded one. Enjoy!
+7. [Draft a new release here](https://github.com/Neuraxio/Neuraxle/releases/new) using the newly pushed tag, and using as release title the tag number. Ideally also add a description of the changes by checking what change in the corresponding [milestone](https://github.com/Neuraxio/Neuraxle/milestones).
+8. Ensure that the new version number on [PyPI](https://pypi.org/project/neuraxle/) fits the uploaded one. Enjoy!
 
 ## Cleaning up
 
-You can run this to clean your local repo of the build if you want:
+You should run this to clean your local repo of the build to avoid any possible conflicts when deploying next:
 
 ```
 rm -rf build/
