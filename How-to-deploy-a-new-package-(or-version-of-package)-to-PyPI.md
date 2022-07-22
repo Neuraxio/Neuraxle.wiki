@@ -39,6 +39,7 @@ You should run this to clean your local repo of the build to avoid any possible 
 ```
 rm -rf build/
 rm -rf dist/
+rm -rf .eggs/
 rm -rf neuraxle.egg-info/
 ```
 
